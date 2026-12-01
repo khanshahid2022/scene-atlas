@@ -17,7 +17,7 @@
 
 Keeping track of the fast-moving space of 3D scene generation and real-to-sim tools for robotics is challenging. This repository serves as a living reading list and chronological reference map for researchers, developers, and anyone exploring this field. It provides a quick way to look up what exists, when it appeared, what inputs it takes, what outputs it produces, and where to find the corresponding papers, project pages, and code, making it easy to browse the landscape or revisit specific tools one by one.
 
-> **How to read it.** Each row is one tool or paper, listed **oldest → newest**. Click a name for a short page with the summary and why it matters to SceneWeaver. 🔍 means *seen but not yet reviewed in depth*.
+> **How to read it.** Each row is one tool or paper, listed **oldest → newest**. Click a name for a short page with the summary and why it matters. 🔍 means *seen but not yet reviewed in depth*.
 
 | Symbol | Meaning |
 |:--|:--|
