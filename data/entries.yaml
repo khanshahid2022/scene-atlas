@@ -1,0 +1,630 @@
+# Scene Atlas -- single source of truth.
+# Add an entry here, then run:  python scripts/build.py
+#
+# date:       dd/mm/yyyy | mm/yyyy | yyyy   (use the most precise date you have verified)
+# date_note:  where the date came from / what is still unverified
+# kind:       paper | tool | blog | repo | talk
+# status:     peer-reviewed | preprint | product | blog | code
+# depth:      read  = I read the page/abstract   |   seen = only seen in a search, not reviewed yet
+# links:      paper, project, code, other (any can be omitted)
+
+entries:
+
+# ---------------------------------------------------------------- 2022
+- id: hydra
+  name: Hydra
+  date: "2022"
+  date_note: "RSS 2022; exact day not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "RSS 2022 (+ IJRR 2024 extension)"
+  authors: "N. Hughes, Y. Chang, L. Carlone (MIT SPARK Lab)"
+  input: "Sensor data (RGB-D / LiDAR + odometry)"
+  output: "Real-time hierarchical 3D scene graph"
+  summary: "Incrementally builds 3D scene graphs (objects, places, rooms, buildings) in real time. ROS2-based research code, BSD-2-Clause."
+  relevance: "Foundational scene-graph representation for robots. Useful reference when designing the SceneWeaver hierarchy and parent/child schema."
+  links:
+    paper: "http://www.roboticsproceedings.org/rss18/p050.pdf"
+    code: "https://github.com/MIT-SPARK/Hydra"
+  depth: read
+
+- id: roomplan
+  name: Apple RoomPlan
+  date: "06/2022"
+  date_note: "Announced at WWDC22; exact day not verified"
+  kind: tool
+  status: product
+  venue: "Apple developer API (WWDC22 session 10127)"
+  authors: "Apple"
+  input: "LiDAR-equipped iPhone/iPad scan"
+  output: "Parametric room model (USD/USDZ) with dimensions and object categories"
+  summary: "Uses camera + LiDAR scanner to build a 3D floor plan with walls, doors, windows and furniture categories."
+  relevance: "Closest commercial 'accessible capture' baseline. Needs a LiDAR device, so it is not RGB-only."
+  links:
+    project: "https://developer.apple.com/augmented-reality/roomplan"
+  depth: read
+
+- id: phone2proc
+  name: Phone2Proc
+  date: "08/12/2022"
+  date_note: "arXiv v1 submission date (verified); published at CVPR 2023"
+  kind: paper
+  status: peer-reviewed
+  venue: "CVPR 2023"
+  authors: "M. Deitke, R. Hendrix, L. Weihs, A. Farhadi, K. Ehsani, A. Kembhavi (AI2)"
+  input: "10-minute phone scan"
+  output: "Distribution of procedurally generated, semantically similar training scenes"
+  summary: "Conditions procedural generation on wall layout and large objects from a phone scan, then randomises clutter, lighting and textures. Reports ObjectNav sim-to-real success rising from 34.7% to 70.7%."
+  relevance: "Early real-to-sim precedent from a phone scan. Generates variants, not an exact replica."
+  links:
+    paper: "https://arxiv.org/abs/2212.04819"
+    code: "https://github.com/allenai/phone2proc"
+  depth: read
+
+# ---------------------------------------------------------------- 2023
+- id: holodeck
+  name: Holodeck
+  date: "12/2023"
+  date_note: "arXiv 2312.09067 (December 2023); exact day not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "CVPR 2024"
+  authors: "Y. Yang et al. (UPenn / AI2)"
+  input: "Text prompt"
+  output: "AI2-THOR embodied-AI environment"
+  summary: "An LLM generates spatial constraints between objects and the layout is optimised to satisfy them, using Objaverse assets."
+  relevance: "Text-to-scene baseline. Synthesis only; does not reconstruct a specific real room."
+  links:
+    paper: "https://arxiv.org/abs/2312.09067"
+  depth: read
+
+# ---------------------------------------------------------------- 2024
+- id: scenecraft-blender
+  name: SceneCraft (Blender code)
+  date: "03/2024"
+  date_note: "arXiv 2403.01248 (March 2024); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2024"
+  authors: "Z. Hu et al."
+  input: "Text description"
+  output: "Blender Python script (scene graph -> numeric layout constraints)"
+  summary: "An LLM agent writes Blender code from a scene graph and refines it with VLM feedback. Handles scenes with up to about a hundred assets."
+  relevance: "Early 'LLM writes scene code' system. Not the same paper as the NeurIPS layout-guided SceneCraft below."
+  links:
+    paper: "https://arxiv.org/abs/2403.01248"
+  depth: read
+
+- id: scenescript
+  name: SceneScript
+  date: "03/2024"
+  date_note: "arXiv 2403.13064 (March 2024); exact day not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "ECCV 2024"
+  authors: "A. Avetisyan et al. (Meta Reality Labs)"
+  input: "Egocentric video (Project Aria glasses)"
+  output: "Structured language commands describing layout and objects"
+  summary: "Autoregressive model that outputs a scene as structured language commands; state-of-the-art architectural layout estimation at the time."
+  relevance: "Closest precedent for a structured, editable scene representation. Needs special capture hardware, not a single phone photo."
+  links:
+    paper: "https://arxiv.org/abs/2403.13064"
+    project: "https://www.projectaria.com/scenescript/"
+  depth: read
+
+- id: scenecraft-layout
+  name: SceneCraft (layout-guided)
+  date: "10/2024"
+  date_note: "arXiv 2410.09049 (October 2024); exact day not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "NeurIPS 2024"
+  authors: "X. Yang, Y. Man, J.-K. Chen, Y.-X. Wang"
+  input: "User layout"
+  output: "NeRF-style 3D scene"
+  summary: "Layout-guided 3D scene generation. A different paper that shares the name of the Blender-code SceneCraft."
+  relevance: "Name clash to avoid when citing."
+  links:
+    paper: "https://arxiv.org/abs/2410.09049"
+  depth: read
+
+- id: acdc
+  name: ACDC (Digital Cousins)
+  date: "10/2024"
+  date_note: "arXiv 2410.07408 (October 2024); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2024"
+  authors: "T. Dai, J. Wong, Y. Jiang, C. Wang, C. Gokmen, R. Zhang, J. Wu, L. Fei-Fei"
+  input: "Single RGB image"
+  output: "Interactive simulation scene of 'digital cousins'"
+  summary: "Automatically creates interactive sim scenes from one image. Cousins keep the high-level layout but are deliberately not exact replicas."
+  relevance: "Same input as SceneWeaver but relaxes exact replication; evaluated through robot policy learning."
+  links:
+    paper: "https://arxiv.org/abs/2410.07408"
+  depth: read
+
+- id: diorama
+  name: Diorama
+  date: "11/2024"
+  date_note: "arXiv 2411.19492 (November 2024); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2024"
+  authors: "see paper"
+  input: "Single view"
+  output: "3D indoor scene model (zero-shot)"
+  summary: "Zero-shot single-view 3D indoor scene modelling. Only the title was seen in search; details not yet reviewed."
+  relevance: "Worth reading as a single-image indoor baseline."
+  links:
+    paper: "https://arxiv.org/abs/2411.19492"
+  depth: seen
+
+# ---------------------------------------------------------------- 2025
+- id: grs
+  name: GRS
+  date: "2025"
+  date_note: "CVPR 2025 Workshops (CV2); exact date not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "CVPR 2025 Workshops"
+  authors: "Zook et al."
+  input: "Single RGB-D observation"
+  output: "Digital-twin simulations with generated robot tasks"
+  summary: "Uses vision-language models to generate robotic simulation tasks from real-world images."
+  relevance: "Image-to-simulation with VLMs; focused on tasks more than scene authoring."
+  links:
+    paper: "https://openaccess.thecvf.com/content/CVPR2025W/CV2/papers/Zook_GRS_Generating_Robotic_Simulation_Tasks_from_Real-World_Images_CVPRW_2025_paper.pdf"
+  depth: read
+
+- id: litereality
+  name: LiteReality
+  date: "07/2025"
+  date_note: "arXiv 2507.02861 (July 2025); exact day not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "NeurIPS 2025"
+  authors: "Z. Huang et al."
+  input: "RGB-D room scan"
+  output: "Graphics-ready 3D scene"
+  summary: "Converts RGB-D scans into graphics-ready scenes. Focuses on room-defining elements rather than small objects."
+  relevance: "Scan-based baseline for high-fidelity, graphics-ready output."
+  links:
+    paper: "https://arxiv.org/abs/2507.02861"
+    project: "https://litereality.github.io"
+  depth: read
+
+- id: sceneweaver-neurips
+  name: SceneWeaver (NeurIPS 2025)
+  date: "09/2025"
+  date_note: "arXiv 2509.20414 (September 2025); exact day not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "NeurIPS 2025"
+  authors: "Y. Yang, B. Jia, S. Zhang, S. Huang et al."
+  input: "Instruction"
+  output: "Blender / Isaac Sim scene"
+  summary: "Extensible, self-reflective agent for all-in-one 3D scene synthesis using tool selection and iterative refinement."
+  relevance: "NAME COLLISION with this project. From abstracts it is instruction-driven synthesis, not reconstruction of a specific room. Read the full paper before claiming differences."
+  links:
+    paper: "https://arxiv.org/abs/2509.20414"
+  depth: read
+
+- id: nurec-smartphone
+  name: NVIDIA NuRec + smartphone to Isaac Sim
+  date: "10/2025"
+  date_note: "NVIDIA Technical Blog, October 2025; exact day not verified"
+  kind: tool
+  status: product
+  venue: "NVIDIA Omniverse NuRec / Isaac Sim"
+  authors: "NVIDIA"
+  input: "About 100 overlapping smartphone photos"
+  output: "3DGUT / Gaussian-splat scene in Isaac Sim (USDZ)"
+  summary: "COLMAP + 3DGUT reconstruction of a real scene that loads into Isaac Sim with a robot."
+  relevance: "NVIDIA's own photos-to-Isaac-Sim route. Photorealistic, but a trained volume rather than an object-level editable scene."
+  links:
+    project: "https://docs.nvidia.com/nurec/index.html"
+    other: "https://developer.nvidia.com/blog/reconstruct-a-scene-in-nvidia-isaac-sim-using-only-a-smartphone/"
+  depth: read
+
+- id: depth-anything-3
+  name: Depth Anything 3
+  date: "13/11/2025"
+  date_note: "arXiv v1 submission date (verified)"
+  kind: paper
+  status: peer-reviewed
+  venue: "ICLR 2026"
+  authors: "H. Lin, S. Chen, J. Liew, D. Chen, Z. Li, G. Shi, J. Feng, B. Kang (ByteDance Seed)"
+  input: "One or many images"
+  output: "Depth / geometry / camera pose (incl. metric variant)"
+  summary: "Single plain-transformer model predicting spatially consistent geometry from any number of views. Metric model released under Apache-2.0."
+  relevance: "Candidate metric-depth prior for SceneWeaver's scale estimation. Benchmarks show no single metric model leads everywhere."
+  links:
+    paper: "https://arxiv.org/abs/2511.10647"
+    code: "https://github.com/ByteDance-Seed/Depth-Anything-3"
+  depth: read
+
+- id: daaam
+  name: DAAAM (Describe Anything, Anywhere, at Any Moment)
+  date: "12/2025"
+  date_note: "arXiv 2512.00565 (ID indicates late Nov / Dec 2025); exact day not verified"
+  kind: paper
+  status: peer-reviewed
+  venue: "CVPR 2026"
+  authors: "N. Gorlo, L. Schmid, L. Carlone (MIT SPARK Lab)"
+  input: "RGB-D video stream"
+  output: "Hierarchical 4D scene graph with natural-language descriptions"
+  summary: "Spatio-temporal memory framework for real-time 4D scene understanding. Batch-processes localised captions from the Describe Anything Model and builds a 4D scene graph usable by a tool-calling agent."
+  relevance: "Scene-graph + language grounding for robots; useful reference for semantic annotation and later robot-facing queries."
+  links:
+    paper: "https://arxiv.org/abs/2512.00565"
+    project: "https://nicolasgorlo.com/DAAAM_25/"
+    code: "https://github.com/MIT-SPARK/DAAAM"
+  depth: read
+
+- id: marble-isaac
+  name: World Labs Marble to Isaac Sim
+  date: "12/2025"
+  date_note: "NVIDIA Technical Blog, December 2025; exact day not verified"
+  kind: blog
+  status: blog
+  venue: "NVIDIA Technical Blog"
+  authors: "NVIDIA / World Labs"
+  input: "Text, image or 3D layout"
+  output: "Gaussian splat + collider mesh for Isaac Sim"
+  summary: "Tutorial for generating Marble worlds and importing them to Isaac Sim with physics colliders. Splat/mesh export needs a paid plan."
+  relevance: "Generative, so it does not reconstruct your actual facility."
+  links:
+    other: "https://developer.nvidia.com/blog/simulate-robotic-environments-faster-with-nvidia-isaac-sim-and-world-labs-marble"
+  depth: read
+
+# ---------------------------------------------------------------- 2026
+- id: viga
+  name: VIGA (Vision-as-Inverse-Graphics Agent)
+  date: "16/01/2026"
+  date_note: "arXiv v1 submission date (verified)"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "S. Yin, J. Ge, Z. Wang, C. Wang, X. Li, M. Black, T. Darrell, A. Kanazawa, H. Feng"
+  input: "Image"
+  output: "Editable program (Blender), 3D reconstruction/editing"
+  summary: "Code-render-inspect loop with an evolving multimodal memory. Introduces BlenderBench. Reports large gains over one-shot VLM baselines."
+  relevance: "Closest methodological relative: image -> editable program. Free-form code, fidelity-focused."
+  links:
+    paper: "https://arxiv.org/abs/2601.11109"
+    project: "https://fugtemypt123.github.io/VIGA-website"
+  depth: read
+
+- id: scenesmith
+  name: SceneSmith
+  date: "09/02/2026"
+  date_note: "arXiv v1 submission date (verified)"
+  kind: paper
+  status: peer-reviewed
+  venue: "ICML 2026"
+  authors: "N. Pfaff, T. Cohn, S. Zakharov, R. Cory, R. Tedrake"
+  input: "Natural-language prompt"
+  output: "Simulation-ready indoor scene"
+  summary: "Designer, critic and orchestrator VLM agents build layouts, furniture and small objects with physical property estimation. Reports 96% of objects stable under physics."
+  relevance: "Text-to-sim-ready scene state of the art; synthesis not reconstruction."
+  links:
+    paper: "https://arxiv.org/abs/2602.09153"
+  depth: read
+
+- id: sage
+  name: SAGE
+  date: "10/02/2026"
+  date_note: "arXiv v1 submission date (verified)"
+  kind: paper
+  status: peer-reviewed
+  venue: "CVPR 2026"
+  authors: "H. Xia et al. (NVIDIA / UIUC / Stanford)"
+  input: "Embodied task description"
+  output: "Simulation-ready environments at scale"
+  summary: "Agent couples layout and object generators with critics for semantic plausibility, visual realism and physical stability."
+  relevance: "NVIDIA agentic scene generation with Isaac Sim-oriented validation."
+  links:
+    paper: "https://arxiv.org/abs/2602.10116"
+    project: "https://research.nvidia.com/labs/dir/sage/"
+    code: "https://github.com/NVlabs/sage"
+  depth: read
+
+- id: roomform
+  undated: true
+  name: roomform
+  date: "2026"
+  date_note: "v0.1.0, 119 commits when reviewed; creation date not verified"
+  kind: repo
+  status: code
+  venue: "Open-source (Apache-2.0)"
+  authors: "J. Chiu, M. Zhou, P. Bourne"
+  input: "Registered indoor point cloud (.ply, ARKit exports, RGB-D reconstructions)"
+  output: "scene.json + scene.glb: walls, openings, classified oriented object boxes, per-object points"
+  summary: "Open RoomPlan-style pipeline for any point cloud, with a debug viewer and a browser editor for moving objects. Backends include PTv3, SpatialLM and UniDet3D (some CC BY-NC)."
+  relevance: "Very close to the SceneWeaver idea on the LiDAR side: point cloud to structured, editable scene JSON. Could be a ground-truth/baseline tool for CRADLE scans."
+  links:
+    code: "https://github.com/johnathanchiu/roomform"
+  depth: read
+
+- id: gtc26-dlit81757
+  name: NVIDIA GTC 2026 session DLIT81757
+  date: "03/2026"
+  date_note: "GTC San Jose 2026 training session. TITLE AND EXACT DATE NOT VERIFIED: the page needs JavaScript."
+  kind: talk
+  status: blog
+  venue: "NVIDIA GTC 2026 (On-Demand)"
+  authors: "NVIDIA"
+  input: "-"
+  output: "-"
+  summary: "Shared by you; the on-demand page could not be read automatically. Add the session title when you open it."
+  relevance: "Add notes after watching."
+  links:
+    other: "https://www.nvidia.com/en-us/on-demand/session/gtc26-dlit81757/"
+  depth: seen
+
+- id: code-as-room
+  name: Code-as-Room
+  date: "18/05/2026"
+  date_note: "Hugging Face paper page 'Published on May 18' (arXiv 2605.18451)"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "Y. Yang, Z. Luo, W. Gan, J. Hao, J. Lu, J. Yan, Z. Lyu, X. Xu et al. (Shanghai AI Lab)"
+  input: "Top-down room image"
+  output: "Executable Blender code (geometry, materials, lighting)"
+  summary: "MLLM agent with a structured execution harness and cross-stage memory; also introduces a benchmark for code-based room synthesis."
+  relevance: "Code-centred room generation; its repository lists a web editor as planned."
+  links:
+    paper: "https://arxiv.org/abs/2605.18451"
+    project: "https://code-as-room.github.io/"
+    code: "https://github.com/YxuanAr/Code-as-Room"
+  depth: read
+
+- id: seig
+  name: Thinking in Blender (SEIG)
+  date: "01/06/2026"
+  date_note: "arXiv v1 submission date (verified)"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "G. He, R. Luo, W.-C. Ma, H. Averbuch-Elor"
+  input: "Single image"
+  output: "Editable Blender program"
+  summary: "Staged Executable Inverse Graphics: progressively refines geometry, materials, composition and lighting in executable Blender code using general-purpose VLMs."
+  relevance: "Single image to editable program; staged decomposition improves fidelity."
+  links:
+    paper: "https://arxiv.org/abs/2606.02580"
+  depth: read
+
+- id: simfoundry
+  name: SimFoundry
+  date: "06/2026"
+  date_note: "arXiv 2606.28276 (June 2026); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "see paper"
+  input: "Video"
+  output: "Interactive digital twin / cousins for policy learning and evaluation"
+  summary: "Modular, automated scene generation for policy learning and evaluation. Used as a baseline by SceneRig."
+  relevance: "Real-to-sim baseline for manipulation."
+  links:
+    paper: "https://arxiv.org/abs/2606.28276"
+  depth: seen
+
+- id: robosnap
+  name: RoboSnap
+  date: "07/2026"
+  date_note: "arXiv 2607.06699 (July 2026); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "Zhang et al."
+  input: "Single RGB image"
+  output: "Simulation-ready scene"
+  summary: "One-shot real-to-sim scene generation for generalizable robot learning and evaluation. Search results indicated about 12-25 minutes per scene."
+  relevance: "Single-image real-to-sim for manipulation."
+  links:
+    paper: "https://arxiv.org/abs/2607.06699"
+  depth: seen
+
+- id: atlas
+  name: World Labs Atlas
+  date: "01/09/2026"
+  date_note: "World Labs blog post dated September 1, 2026 (verified)"
+  kind: tool
+  status: product
+  venue: "World Labs (blog + API)"
+  authors: "World Labs Team"
+  input: "Text, images, video, 3D (one to dozens of images for reconstruction)"
+  output: "Novel views, point clouds, 3D Gaussian splats; real-to-sim workflows"
+  summary: "Omni world model (multimodal autoregressive diffusion transformer). Reconstructs from sparse images, outputs explicit 3D (point clouds and splats) and supports robotics real-to-sim."
+  relevance: "Few-image reconstruction without dense capture. Output is splat/point cloud, not a parametric scene."
+  links:
+    project: "https://worldlabs.ai/blog/atlas#explicit-3d-outputs"
+  depth: read
+
+- id: fire3d
+  name: FIRE3D
+  date: "09/2026"
+  date_note: "arXiv 2609.08848 (September 2026); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "H. Xia, T. Cheng, W.-C. Ma, S. Wang (UIUC, Cornell)"
+  input: "Single RGB image or casual video"
+  output: "Independently editable textured 3D assets in a metric layout (up to 12 instances, under a minute)"
+  summary: "Feed-forward system that discovers objects, estimates 6-DoF poses and reconstructs complete textured meshes, including the room background. On 10 ScanNet++ scenes it reports 16.95 cm scene Chamfer distance. Code, models and data released."
+  relevance: "Strong object-compositional baseline and a source of ScanNet++-style metrics. Mentions Isaac Sim demos but leaves physical stability to future work."
+  links:
+    paper: "https://arxiv.org/pdf/2609.08848"
+    project: "https://xiahongchi.github.io/Fire3D/"
+    code: "https://github.com/xiahongchi/Fire3D"
+  depth: read
+
+- id: insta360-spatial
+  name: Insta360 Spatial Capture
+  date: "25/09/2026"
+  date_note: "3DVF hands-on article dated 25 September 2026 (verified)"
+  kind: tool
+  status: product
+  venue: "Insta360 app (technical partner: KIRI Engine)"
+  authors: "Insta360"
+  input: "Up to 2 minutes of 360 video (X4 Air / X5 / X6)"
+  output: "Gaussian-splat scene, cloud-processed (about 40 minutes), shareable link"
+  summary: "Consumer 3D capture. 3DVF found good results indoors in well-lit rooms under 100 m2 but no 3D-format export, no embedding, and stairs not handled correctly."
+  relevance: "Shows how easy consumer capture has become, and why a splat alone is not a simulation-ready scene."
+  links:
+    other: "https://3dvf.com/en/insta360-cameras-can-capture-the-world-in-3d-here-are-our-spatial-captures/"
+  depth: read
+
+- id: scenerig
+  name: SceneRig
+  date: "21/10/2026"
+  date_note: "arXiv lists 21/10/2026 as the v1 submission date. An earlier note had 20/10/2026; re-check the arXiv listing if the exact day matters."
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "R. Luo, Y. Liu, D. Cao, M. Tancik, S. Buch, C. Stearns, W. Xian (Luma AI, Cornell)"
+  input: "Single RGB image"
+  output: "Editable simulation-ready scene exported as USD (meshes, textures, lights, cameras, collision geometry, physical properties)"
+  summary: "Agentic system: reconstructs objects, supports and relations, builds a persistent Blender scene, then runs edit-and-validate loops in a physics simulator. Reported vs VIGA: instance segmentation ARI 0.878 vs 0.283, placement error 2.4 cm vs 4.9 cm, stability pass rate 100% vs 10%. Reported vs SimFoundry: real-sim policy agreement 69% vs 54%, trajectory replay success 80% vs 36%."
+  relevance: "Currently the closest published system to SceneWeaver, including USD export with collision geometry. Robotics tests use calibrated RGB-D inputs, tabletop workspaces and an armless head-camera image."
+  links:
+    paper: "https://arxiv.org/abs/2610.28585"
+    project: "https://red-fairy.github.io/SceneRig/"
+    code: "https://github.com/Red-Fairy/SceneRig"
+  depth: read
+
+- id: literealityagent
+  name: LiteReality-Agent
+  date: "10/2026"
+  date_note: "arXiv 2610.01863 (October 2026); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "see paper"
+  input: "Scan / images of an indoor scene"
+  output: "Interactable 3D indoor scene (persistent scene program)"
+  summary: "Agentic system for interactable 3D indoor scene reconstruction. Details not yet reviewed beyond title and abstract snippet."
+  relevance: "Agentic reconstruction competitor to review."
+  links:
+    paper: "https://arxiv.org/abs/2610.01863"
+  depth: seen
+
+- id: affordcraft
+  name: AffordCraft
+  date: "10/2026"
+  date_note: "arXiv 2610.06643 (October 2026); exact day not verified"
+  kind: paper
+  status: preprint
+  venue: "arXiv 2026"
+  authors: "see paper"
+  input: "Single images"
+  output: "Task-ready simulation assets"
+  summary: "Scalable construction of task-ready simulation assets from single images. Only seen in search; not reviewed."
+  relevance: "Asset-level rather than scene-level, but relevant to the object pipeline."
+  links:
+    paper: "https://arxiv.org/abs/2610.06643"
+  depth: seen
+
+# ---------------------------------------------------------------- date to confirm
+- id: image-blaster
+  undated: true
+  name: image-blaster
+  date: "2026"
+  date_note: "Creation date not verified. 72 commits, MIT licence, about 11.3k stars when reviewed."
+  kind: repo
+  status: code
+  venue: "Open-source skill set for Claude Code"
+  authors: "neilsonnn"
+  input: "Single image"
+  output: "GLB/OBJ models of dynamic objects, Gaussian splat (.spz) of the static environment, ambient and physics SFX"
+  summary: "Image-to-world workflow orchestrated by Claude skills, using World Labs Marble for the environment, Hunyuan 3D for objects and ElevenLabs for sound. Claims an environment in under 5 minutes; mentions robot environments as a use case."
+  relevance: "Shows the 'agent drives existing generators' pattern. Output is meshes + splat, not a parametric scene."
+  links:
+    code: "https://github.com/neilsonnn/image-blaster"
+  depth: read
+
+- id: splatica
+  undated: true
+  name: Splatica (and Insta360 partnership)
+  date: "2026"
+  date_note: "Partnership blog is undated; Splatica founded in London in 2025. Viewer link is a public demo scene."
+  kind: tool
+  status: product
+  venue: "Splatica platform"
+  authors: "Splatica"
+  input: "3-5 minute 360 video walkthrough (Insta360 X5, Antigravity A1 drone)"
+  output: "Gaussian-splat digital twin with web viewer and exports for Unity, Unreal, Isaac Sim and Omniverse"
+  summary: "Automated 360-video to simulation-ready 3DGS pipeline; claims hours of turnaround and labelled, exportable environments. Company claims, not independently verified."
+  relevance: "Commercial route to Isaac Sim from consumer 360 capture."
+  links:
+    project: "https://app.splatica.com/viewer/050b05bd/"
+    other: "https://www.insta360.com/blog/enterprise/insta360-splatica-gaussian-splatting-partnership.html"
+  depth: read
+
+- id: meshy
+  undated: true
+  name: Meshy
+  date: "n/a"
+  date_note: "Commercial product, no single release date"
+  kind: tool
+  status: product
+  venue: "Commercial platform / API"
+  authors: "Meshy"
+  input: "Text, image or conversational prompt"
+  output: "Textured 3D assets (GLB and other formats)"
+  summary: "Generates individual production-ready assets; web app includes a scene module."
+  relevance: "Object-level asset generator, not a metrically parametrised scene."
+  links:
+    project: "https://docs.meshy.ai/"
+  depth: read
+
+- id: tripo
+  undated: true
+  name: Tripo
+  date: "n/a"
+  date_note: "Commercial product, no single release date"
+  kind: tool
+  status: product
+  venue: "Commercial platform / API"
+  authors: "Tripo"
+  input: "Text, image or multiview"
+  output: "3D model (GLB; USDZ/FBX conversion available)"
+  summary: "Object-level generation via API and CLI."
+  relevance: "Object-level asset generator."
+  links:
+    project: "https://pkg.go.dev/github.com/vast-enterprise/tripo-cli"
+  depth: read
+
+# ---------------------------------------------------------------- backlog (seen only inside other pages; not yet reviewed)
+backlog:
+  - name: HoloScene
+    where: "Listed in FIRE3D comparisons"
+    link: "https://github.com/xiahongchi/HoloScene"
+  - name: SimRecon
+    where: "Listed in FIRE3D comparisons"
+    link: "https://arxiv.org/abs/2603.02133"
+  - name: Boxer
+    where: "Listed in FIRE3D comparisons"
+    link: "https://arxiv.org/abs/2604.05212"
+  - name: EFM3D
+    where: "Listed in FIRE3D comparisons"
+    link: "https://github.com/facebookresearch/efm3d"
+  - name: ShapeR
+    where: "Listed in FIRE3D comparisons"
+    link: "https://arxiv.org/abs/2601.11514"
+  - name: SAM 3D Objects
+    where: "Listed in FIRE3D comparisons"
+    link: "https://ai.meta.com/research/publications/sam-3d-3dfy-anything-in-images/"
+  - name: TRELLIS.2
+    where: "Listed in FIRE3D comparisons"
+    link: "https://microsoft.github.io/TRELLIS.2/"
+  - name: Agentic Real2Sim
+    where: "Seen in search (arXiv 2607.19190)"
+    link: "https://arxiv.org/pdf/2607.19190"
+  - name: Test-Time Spatial Reasoning Using Generative Real-to-Sim (RAI Institute)
+    where: "Seen in search (2026)"
+    link: "https://rai-inst.com/wp-content/uploads/2026/09/Test-Time-Spatial-Reasoning.pdf"
