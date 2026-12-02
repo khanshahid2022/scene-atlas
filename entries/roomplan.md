@@ -12,7 +12,7 @@
 ## What it does
 Uses camera + LiDAR scanner to build a 3D floor plan with walls, doors, windows and furniture categories.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Closest commercial 'accessible capture' baseline. Needs a LiDAR device, so it is not RGB-only.
 
 ## Links
