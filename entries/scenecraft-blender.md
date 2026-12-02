@@ -12,7 +12,7 @@
 ## What it does
 An LLM agent writes Blender code from a scene graph and refines it with VLM feedback. Handles scenes with up to about a hundred assets.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Early 'LLM writes scene code' system. Not the same paper as the NeurIPS layout-guided SceneCraft below.
 
 ## Links
