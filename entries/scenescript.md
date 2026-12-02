@@ -12,7 +12,7 @@
 ## What it does
 Autoregressive model that outputs a scene as structured language commands; state-of-the-art architectural layout estimation at the time.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Closest precedent for a structured, editable scene representation. Needs special capture hardware, not a single phone photo.
 
 ## Links
