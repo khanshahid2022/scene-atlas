@@ -12,7 +12,7 @@
 ## What it does
 An LLM generates spatial constraints between objects and the layout is optimised to satisfy them, using Objaverse assets.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Text-to-scene baseline. Synthesis only; does not reconstruct a specific real room.
 
 ## Links
