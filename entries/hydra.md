@@ -12,7 +12,7 @@
 ## What it does
 Incrementally builds 3D scene graphs (objects, places, rooms, buildings) in real time. ROS2-based research code, BSD-2-Clause.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Foundational scene-graph representation for robots. Useful reference when designing the SceneWeaver hierarchy and parent/child schema.
 
 ## Links
