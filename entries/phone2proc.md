@@ -12,7 +12,7 @@
 ## What it does
 Conditions procedural generation on wall layout and large objects from a phone scan, then randomises clutter, lighting and textures. Reports ObjectNav sim-to-real success rising from 34.7% to 70.7%.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Early real-to-sim precedent from a phone scan. Generates variants, not an exact replica.
 
 ## Links
