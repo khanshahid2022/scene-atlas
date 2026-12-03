@@ -17,7 +17,7 @@ Text-to-scene baseline. Synthesis only; does not reconstruct a specific real roo
 
 ## Links
 [📄 paper](https://arxiv.org/abs/2312.09067)
-
+[📄 paper](https://ieeexplore.ieee.org/abstract/document/10657821)
 ---
 <sub>Date note: arXiv 2312.09067 (December 2023); exact day not verified</sub>
 
