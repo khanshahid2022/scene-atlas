@@ -12,7 +12,7 @@
 ## What it does
 Uses vision-language models to generate robotic simulation tasks from real-world images.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Image-to-simulation with VLMs; focused on tasks more than scene authoring.
 
 ## Links
