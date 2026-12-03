@@ -13,7 +13,7 @@
 Automatically creates interactive sim scenes from one image. Cousins keep the high-level layout but are deliberately not exact replicas.
 
 ## Why it matters
-Same input as SceneWeaver but relaxes exact replication; evaluated through robot policy learning.
+Single RGB image as input but relaxes exact replication; evaluated through robot policy learning.
 
 ## Links
 [📄 paper](https://arxiv.org/abs/2410.07408)
