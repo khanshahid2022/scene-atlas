@@ -12,7 +12,7 @@
 ## What it does
 Zero-shot single-view 3D indoor scene modelling. Only the title was seen in search; details not yet reviewed.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Worth reading as a single-image indoor baseline.
 
 ## Links
