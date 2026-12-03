@@ -17,6 +17,7 @@ Name clash to avoid when citing.
 
 ## Links
 [📄 paper](https://arxiv.org/abs/2410.09049)
+[📄 paper](https://proceedings.neurips.cc/paper_files/paper/2024/hash/953d276d037e701fcd97dbb34ebb2394-Abstract-Conference.html)
 
 ---
 <sub>Date note: arXiv 2410.09049 (October 2024); exact day not verified</sub>
