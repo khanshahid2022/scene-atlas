@@ -12,7 +12,7 @@
 ## What it does
 Extensible, self-reflective agent for all-in-one 3D scene synthesis using tool selection and iterative refinement.
 
-## Why it matters for SceneWeaver
+## Why it matters
 NAME COLLISION with this project. From abstracts it is instruction-driven synthesis, not reconstruction of a specific room. Read the full paper before claiming differences.
 
 ## Links
