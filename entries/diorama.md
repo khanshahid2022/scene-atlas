@@ -16,8 +16,7 @@ Zero-shot single-view 3D indoor scene modelling. Only the title was seen in sear
 Worth reading as a single-image indoor baseline.
 
 ## Links
-[📄 paper](https://arxiv.org/abs/2411.19492)
-[📄 paper](https://ieeexplore.ieee.org/abstract/document/11445157)
+[📄 paper](https://arxiv.org/abs/2411.19492) . [📄 paper](https://ieeexplore.ieee.org/abstract/document/11445157)
 
 ---
 <sub>Date note: arXiv 2411.19492 (November 2024); exact day not verified · Only seen in search so far, not yet reviewed in depth.</sub>
