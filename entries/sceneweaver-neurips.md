@@ -16,7 +16,7 @@ Extensible, self-reflective agent for all-in-one 3D scene synthesis using tool s
 NAME COLLISION with this project. From abstracts it is instruction-driven synthesis, not reconstruction of a specific room. Read the full paper before claiming differences.
 
 ## Links
-[📄 paper](https://arxiv.org/abs/2509.20414)
+[📄 paper](https://arxiv.org/abs/2509.20414) . [📄 paper](https://proceedings.neurips.cc/paper_files/paper/2025/hash/cd2b3c429c8a2ca57656970e010b4b60-Abstract-Conference.html)
 
 ---
 <sub>Date note: arXiv 2509.20414 (September 2025); exact day not verified</sub>
