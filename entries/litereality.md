@@ -12,7 +12,7 @@
 ## What it does
 Converts RGB-D scans into graphics-ready scenes. Focuses on room-defining elements rather than small objects.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Scan-based baseline for high-fidelity, graphics-ready output.
 
 ## Links
