@@ -12,7 +12,7 @@
 ## What it does
 Automatically creates interactive sim scenes from one image. Cousins keep the high-level layout but are deliberately not exact replicas.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Same input as SceneWeaver but relaxes exact replication; evaluated through robot policy learning.
 
 ## Links
