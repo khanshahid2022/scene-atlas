@@ -12,7 +12,7 @@
 ## What it does
 Layout-guided 3D scene generation. A different paper that shares the name of the Blender-code SceneCraft.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Name clash to avoid when citing.
 
 ## Links
