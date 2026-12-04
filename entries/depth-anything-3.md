@@ -12,7 +12,7 @@
 ## What it does
 Single plain-transformer model predicting spatially consistent geometry from any number of views. Metric model released under Apache-2.0.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Candidate metric-depth prior for SceneWeaver's scale estimation. Benchmarks show no single metric model leads everywhere.
 
 ## Links
