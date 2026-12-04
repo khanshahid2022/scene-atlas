@@ -12,7 +12,7 @@
 ## What it does
 COLMAP + 3DGUT reconstruction of a real scene that loads into Isaac Sim with a robot.
 
-## Why it matters for SceneWeaver
+## Why it matters
 NVIDIA's own photos-to-Isaac-Sim route. Photorealistic, but a trained volume rather than an object-level editable scene.
 
 ## Links
