@@ -12,7 +12,7 @@
 ## What it does
 Spatio-temporal memory framework for real-time 4D scene understanding. Batch-processes localised captions from the Describe Anything Model and builds a 4D scene graph usable by a tool-calling agent.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Scene-graph + language grounding for robots; useful reference for semantic annotation and later robot-facing queries.
 
 ## Links
