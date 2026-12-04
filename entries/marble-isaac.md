@@ -12,7 +12,7 @@
 ## What it does
 Tutorial for generating Marble worlds and importing them to Isaac Sim with physics colliders. Splat/mesh export needs a paid plan.
 
-## Why it matters for SceneWeaver
+## Why it matters
 Generative, so it does not reconstruct your actual facility.
 
 ## Links
